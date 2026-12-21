@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090b13">
-  <title>Velvet — watch together</title>
+  <title>Velvet â watch together</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -15,38 +15,46 @@
   </style>
 </head>
 <body>
-  <header class="top"><div class="brand"><span class="brand-icon">✦</span> VELVET</div><div class="top-note">YOUR PRIVATE CINEMA, TOGETHER</div></header>
+  <header class="top"><div class="brand"><span class="brand-icon">â¦</span> VELVET</div><div class="top-note">YOUR PRIVATE CINEMA, TOGETHER</div></header>
   <main id="home" class="wrap">
     <section class="hero"><div class="eyebrow">A little closer, wherever you are</div><h1>Movie night, <span>together.</span></h1><p>Step into a private cinema. Invite your people, settle in, and share the moment on one screen.</p></section>
     <section class="cards">
-      <article class="card"><div class="card-title"><div class="icon">✧</div><h2>Host a room</h2></div><p>Make a little space for your favorite people. You’ll be the host and control the screen.</p><button id="create" class="btn" style="height:42px;width:100%">Create a room&nbsp; →</button></article>
-      <article class="card"><div class="card-title"><div class="icon">↗</div><h2>Join a room</h2></div><p>Got an invite? Enter the room code and take your seat.</p><div class="field"><input id="joinCode" placeholder="Enter room code" maxlength="6" aria-label="Room code"><button id="join" class="btn secondary">Join</button></div></article>
+      <article class="card"><div class="card-title"><div class="icon">â§</div><h2>Host a room</h2></div><p>Make a little space for your favorite people. Youâll be the host and control the screen.</p><button id="create" class="btn" style="height:42px;width:100%">Create a room&nbsp; â</button></article>
+      <article class="card"><div class="card-title"><div class="icon">â</div><h2>Join a room</h2></div><p>Got an invite? Enter the room code and take your seat.</p><div class="field"><input id="joinCode" placeholder="Enter room code" maxlength="6" aria-label="Room code"><button id="join" class="btn secondary">Join</button></div></article>
     </section><div class="foot">Made for movie nights, long distance and everything in between.</div>
   </main>
   <main id="room" class="room">
-    <button class="back" id="leave">← &nbsp;Leave room</button>
-    <div class="room-head"><div><div class="room-name"><span id="roomTitle">The Screening Room</span></div><div class="room-sub"><span class="live"></span><span id="roomCode"></span> &nbsp;·&nbsp; Private screening</div></div><div class="head-actions"><button class="smallbtn" id="invite">↗ &nbsp;Copy invite link</button><button class="smallbtn" id="filmBtn">＋ &nbsp;Set screen content</button></div></div>
-    <section class="stage"><div class="screen-content"><div class="film-copy"><div class="tiny">VELVET PRIVATE CINEMA</div><h3 id="filmTitle">Your screen is ready.</h3><p id="filmSubtitle">Set a title or video link to get the evening started</p></div></div><button class="play-big" id="bigPlay" aria-label="Play">▶</button><div class="screen-help">A cozy little room for your favorite people</div></section>
-    <div class="controlbar"><button id="play" aria-label="Play">▶</button><span class="time" id="time">00:00</span><div class="progress"><span id="progress"></span></div><span class="time">LIVE</span></div>
+    <button class="back" id="leave">â &nbsp;Leave room</button>
+    <div class="room-head"><div><div class="room-name"><span id="roomTitle">The Screening Room</span></div><div class="room-sub"><span class="live"></span><span id="roomCode"></span> &nbsp;Â·&nbsp; Private screening</div></div><div class="head-actions"><button class="smallbtn" id="invite">â &nbsp;Copy invite link</button><button class="smallbtn" id="filmBtn">ï¼ &nbsp;Set screen content</button></div></div>
+    <section class="stage"><div class="screen-content"><div class="film-copy"><div class="tiny">VELVET PRIVATE CINEMA</div><h3 id="filmTitle">Your screen is ready.</h3><p id="filmSubtitle">Set a title or video link to get the evening started</p></div></div><button class="play-big" id="bigPlay" aria-label="Play">â¶</button><div class="screen-help">A cozy little room for your favorite people</div></section>
+    <div class="controlbar"><button id="play" aria-label="Play">â¶</button><span class="time" id="time">00:00</span><div class="progress"><span id="progress"></span></div><span class="time">LIVE</span></div>
     <div class="below"><section class="panel"><h3>In the room <span class="muted" id="count"></span></h3><div class="people" id="people"></div></section><section class="panel"><h3>Room details</h3><div class="muted">Share the code with your friends to invite them in.</div></section></div>
   </main>
   <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const $=s=>document.querySelector(s);let roomId='',host=false,playing=false,seconds=0,timer=null,channel=null,people=['You'];
+    const $=s=>document.querySelector(s);
+    const supabaseClient=window.supabase.createClient('https://jdrbetoshiagfbkqfxpl.supabase.co','sb_publishable_RFU7ekO9_pUL2sya78Co3Q_vGYEsZ47');
+    const clientId=crypto.randomUUID();let roomId='',host=false,playing=false,seconds=0,timer=null,channel=null,people=[];
     const randomCode=()=>Array.from({length:6},()=> 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
     function showToast(text){const t=$('#toast');t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-    function renderPeople(){ $('#people').innerHTML=people.map((p,i)=>`<div class="person"><span class="avatar">${p[0].toUpperCase()}</span>${p}${i===0&&host?' <span class="muted">· host</span>':''}</div>`).join('');$('#count').textContent=`· ${people.length} ${people.length===1?'guest':'guests'}` }
-    function enter(code,isHost){roomId=code;host=isHost;people=['You'];$('#home').style.display='none';$('#room').style.display='block';$('#roomCode').textContent='ROOM '+roomId;$('#roomTitle').textContent=isHost?'Your Screening Room':'Screening Room';renderPeople();history.replaceState({},'',`?room=${roomId}`);if(channel)channel.close();channel=new BroadcastChannel('velvet-'+roomId);channel.onmessage=e=>{const d=e.data;if(d.type==='join'&&!host){if(!people.includes(d.name)){people.push(d.name);renderPeople()}}if(d.type==='play'){playing=d.play;updatePlay();}if(d.type==='title')setTitle(d.title,d.subtitle);};channel.postMessage({type:'join',name:'A guest'});}
-    function updatePlay(){ $('#play').textContent=playing?'Ⅱ':'▶';$('#bigPlay').textContent=playing?'Ⅱ':'▶';clearInterval(timer);if(playing)timer=setInterval(()=>{seconds++;$('#time').textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;$('#progress').style.width=`${Math.min(seconds/180*100,100)}%`},1000); }
-    function togglePlay(){playing=!playing;updatePlay();channel?.postMessage({type:'play',play:playing});}
+    function renderPeople(){ $('#people').innerHTML=people.map(p=>`<div class="person"><span class="avatar">${(p.name||'G')[0].toUpperCase()}</span>${p.name||'Guest'}${p.host?' <span class="muted">Â· host</span>':''}</div>`).join('');$('#count').textContent=`Â· ${people.length} ${people.length===1?'guest':'guests'}` }
+    function paintTime(){ $('#time').textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;$('#progress').style.width=`${Math.min(seconds/180*100,100)}%`; }
+    function applyState(s){if(!s)return;playing=!!s.playing;seconds=Number(s.seconds)||0;if(playing&&s.sentAt)seconds+=(Date.now()-s.sentAt)/1000;if(s.title)setTitle(s.title,s.subtitle);updatePlay();}
+    function statePayload(){return{playing,seconds,title:$('#filmTitle').textContent,subtitle:$('#filmSubtitle').textContent,sentAt:Date.now()}}
+    function broadcastState(){if(!host||!channel)return;const state=statePayload();channel.track({name:'You',host:true,...state});channel.send({type:'broadcast',event:'room-state',payload:state});}
+    async function enter(code,isHost){roomId=code;host=isHost;people=[];playing=false;seconds=0;$('#home').style.display='none';$('#room').style.display='block';$('#roomCode').textContent='ROOM '+roomId;$('#roomTitle').textContent=isHost?'Your Screening Room':'Screening Room';history.replaceState({},'',`?room=${roomId}`);if(channel)await supabaseClient.removeChannel(channel);channel=supabaseClient.channel('velvet:'+roomId,{config:{presence:{key:clientId},broadcast:{self:false}}});channel.on('presence',{event:'sync'},()=>{const metas=Object.values(channel.presenceState()).flat();people=metas.map(m=>({name:m.name||'Guest',host:!!m.host}));renderPeople();const h=metas.find(m=>m.host);if(h&&!host)applyState(h);if(host&&metas.length>1)broadcastState();});channel.on('broadcast',{event:'room-state'},({payload})=>{if(!host)applyState(payload)});channel.subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({name:'You',host,...statePayload()});if(isHost)broadcastState();else setTimeout(()=>{if(!people.some(p=>p.host)){showToast('Room not found. Check the code or ask the host to open it.');leaveRoom();}},1800)}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){showToast('Could not connect to the room. Please try again.')}});updatePlay();}
+    function updatePlay(){ $('#play').textContent=playing?'â¡':'â¶';$('#bigPlay').textContent=playing?'â¡':'â¶';clearInterval(timer);paintTime();if(playing)timer=setInterval(()=>{seconds++;paintTime();if(host&&Math.floor(seconds)%2===0)broadcastState()},1000); }
+    function togglePlay(){if(!host){showToast('Ask your host to control playback.');return}playing=!playing;updatePlay();broadcastState();}
     function setTitle(title,subtitle='A shared screening, just for your room'){ $('#filmTitle').textContent=title;$('#filmSubtitle').textContent=subtitle; }
     $('#create').onclick=()=>enter(randomCode(),true);
-    $('#join').onclick=()=>{const c=$('#joinCode').value.trim().toUpperCase();if(c.length<4){showToast('Enter a room code to join.');return}enter(c,false)};
+    $('#join').onclick=()=>{const c=$('#joinCode').value.trim().toUpperCase();if(c.length!==6){showToast('Enter the 6-character room code.');return}enter(c,false)};
     $('#joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('#join').click()});
     $('#play').onclick=togglePlay;$('#bigPlay').onclick=togglePlay;
     $('#invite').onclick=async()=>{const link=location.href.split('?')[0]+'?room='+roomId;try{await navigator.clipboard.writeText(link);showToast('Invite link copied.')}catch{showToast('Room code: '+roomId)}};
-    $('#filmBtn').onclick=()=>{if(!host){showToast('Ask your host to change the screen.');return}const value=prompt('Enter a movie title or video link:');if(value?.trim()){setTitle(value.trim(),value.startsWith('http')?'Shared video link':'Tonight’s feature');channel?.postMessage({type:'title',title:value.trim(),subtitle:value.startsWith('http')?'Shared video link':'Tonight’s feature'});}};
-    $('#leave').onclick=()=>{if(channel)channel.close();clearInterval(timer);$('#room').style.display='none';$('#home').style.display='block';history.replaceState({},'',location.pathname)};
+    $('#filmBtn').onclick=()=>{if(!host){showToast('Ask your host to change the screen.');return}const value=prompt('Enter a movie title or video link:');if(value?.trim()){setTitle(value.trim(),value.startsWith('http')?'Shared video link':'Tonightâs feature');broadcastState();}};
+    async function leaveRoom(){if(channel){await supabaseClient.removeChannel(channel);channel=null}clearInterval(timer);$('#room').style.display='none';$('#home').style.display='block';history.replaceState({},'',location.pathname)}
+    $('#leave').onclick=leaveRoom;
     const requested=new URLSearchParams(location.search).get('room');if(requested){enter(requested.toUpperCase(),false)}
   </script>
 </body>
